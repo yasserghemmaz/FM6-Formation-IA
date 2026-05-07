@@ -1,0 +1,237 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Custom breakpoint for very small screens (300px+) */
+@custom-variant xs (@media (min-width: 280px));
+
+/* Custom breakpoints for large presentation screens */
+@custom-variant 3xl (@media (min-width: 2560px));
+@custom-variant 4xl (@media (min-width: 3840px));
+@custom-variant 5xl (@media (min-width: 5120px));
+@custom-variant giant (@media (min-width: 7000px));
+
+/* Scale text for large screens */
+@media (min-width: 2560px) {
+  html {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 3840px) {
+  html {
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 5120px) {
+  html {
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 7000px) {
+  html {
+    font-size: 64px;
+  }
+}
+
+/* ============================
+   MOBIBLANC BRAND COLORS
+   ============================ */
+
+:root {
+  /* Mobiblanc Core Colors */
+  --mb-white: #FBFBFB;
+  --mb-black: #191919;
+  --mb-black-deep: #000000;
+  --mb-gradient-start: #4353FF;
+  --mb-gradient-end: #151D53;
+  --mb-teal: #00C7C7;
+  --mb-orange: #EF5A00;
+
+  /* Theme tokens mapped to Mobiblanc */
+  --background: #FBFBFB;
+  --foreground: #191919;
+  --card: #000000;
+  --card-foreground: #FBFBFB;
+  --popover: #191919;
+  --popover-foreground: #FBFBFB;
+  --primary: #4353FF;
+  --primary-foreground: #FBFBFB;
+  --secondary: #191919;
+  --secondary-foreground: #FBFBFB;
+  --muted: #2a2a2a;
+  --muted-foreground: #a0a0a0;
+  --accent: #00C7C7;
+  --accent-foreground: #191919;
+  --destructive: #EF5A00;
+  --destructive-foreground: #FBFBFB;
+  --border: #333333;
+  --input: #333333;
+  --ring: #4353FF;
+  --chart-1: #4353FF;
+  --chart-2: #00C7C7;
+  --chart-3: #151D53;
+  --chart-4: #EF5A00;
+  --chart-5: #FBFBFB;
+  --radius: 1rem;
+  --sidebar: #191919;
+  --sidebar-foreground: #FBFBFB;
+  --sidebar-primary: #4353FF;
+  --sidebar-primary-foreground: #FBFBFB;
+  --sidebar-accent: #2a2a2a;
+  --sidebar-accent-foreground: #FBFBFB;
+  --sidebar-border: #333333;
+  --sidebar-ring: #4353FF;
+}
+
+.dark {
+  --background: #191919;
+  --foreground: #FBFBFB;
+  --card: #000000;
+  --card-foreground: #FBFBFB;
+  --popover: #191919;
+  --popover-foreground: #FBFBFB;
+  --primary: #4353FF;
+  --primary-foreground: #FBFBFB;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #FBFBFB;
+  --muted: #2a2a2a;
+  --muted-foreground: #a0a0a0;
+  --accent: #00C7C7;
+  --accent-foreground: #191919;
+  --destructive: #EF5A00;
+  --destructive-foreground: #FBFBFB;
+  --border: #333333;
+  --input: #333333;
+  --ring: #4353FF;
+}
+
+@theme inline {
+  --font-sans: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Mobiblanc Gradient Utilities */
+.gradient-mobiblanc {
+  background: linear-gradient(56deg, #4353FF, #151D53);
+}
+
+.text-gradient-mobiblanc {
+  background: linear-gradient(56deg, #4353FF, #151D53);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient-mobiblanc {
+  border: 2px solid transparent;
+  background: linear-gradient(#FBFBFB, #FBFBFB) padding-box,
+              linear-gradient(56deg, #4353FF, #151D53) border-box;
+}
+
+/* Pill shapes for buttons and badges */
+.pill {
+  border-radius: 30px;
+}
+
+/* Card styling */
+.card-mobiblanc {
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(251, 251, 251, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(25, 25, 25, 0.1);
+}
+
+.glass-dark {
+  background: rgba(25, 25, 25, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(251, 251, 251, 0.1);
+}
+
+/* Premium Shadows */
+.shadow-premium {
+  box-shadow: 0 20px 40px -15px rgba(67, 83, 255, 0.15);
+}
+
+/* Animated Gradient Background */
+.bg-animate-gradient {
+  background: linear-gradient(-45deg, #4353FF, #151D53, #00C7C7, #EF5A00);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(67, 83, 255, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(67, 83, 255, 0.4);
+}
